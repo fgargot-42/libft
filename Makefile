@@ -6,7 +6,7 @@
 #    By: fgargot <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/20 19:31:22 by fgargot           #+#    #+#              #
-#    Updated: 2025/10/23 13:24:04 by fgargot          ###   ########.fr        #
+#    Updated: 2025/10/23 13:42:30 by fgargot          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -62,7 +62,7 @@ OBJ_BONUS=$(SRC_BONUS:.c=.o)
 
 all: $(NAME)
 
-$(NAME):: $(OBJ_MAIN)
+$(NAME): $(OBJ_MAIN)
 	ar -rcs $@ $?
 
 bonus: $(NAME) $(OBJ_BONUS)
