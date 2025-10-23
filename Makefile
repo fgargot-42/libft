@@ -6,7 +6,7 @@
 #    By: fgargot <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/20 19:31:22 by fgargot           #+#    #+#              #
-#    Updated: 2025/10/22 20:18:08 by fgargot          ###   ########.fr        #
+#    Updated: 2025/10/23 13:24:04 by fgargot          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -60,16 +60,16 @@ SRC_BONUS=ft_lstnew_bonus.c \
 OBJ_MAIN=$(SRC_MAIN:.c=.o)
 OBJ_BONUS=$(SRC_BONUS:.c=.o)
 
-all: bonus
+all: $(NAME)
 
-$(NAME): $(OBJ_MAIN)
-	ar -rcs $@ $^
+$(NAME):: $(OBJ_MAIN)
+	ar -rcs $@ $?
 
 bonus: $(NAME) $(OBJ_BONUS)
-	ar -rcs $^ 
+	ar -rcs $?
 
 %.o: %.c
-	$(CC) $(CFLAGS) -I $(INCDIR) -c $< -o $@
+	$(CC) $(CFLAGS) -I $(INCDIR) -c $? -o $@
 
 clean:
 	rm -f $(OBJ_MAIN) $(OBJ_BONUS)

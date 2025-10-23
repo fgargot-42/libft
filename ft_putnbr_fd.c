@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:41:01 by fgargot           #+#    #+#             */
-/*   Updated: 2025/10/21 19:47:04 by fgargot          ###   ########.fr       */
+/*   Updated: 2025/10/22 21:29:55 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	ft_putnbr_fd(int n, int fd)
 {
 	char	digit;
 
-	if (fd == -1)
+	if (fd < 0)
 		return ;
 	digit = n % 10 + '0';
 	if (n < 0)

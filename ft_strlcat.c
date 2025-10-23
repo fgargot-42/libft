@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 11:56:57 by fgargot           #+#    #+#             */
-/*   Updated: 2025/10/22 19:55:18 by fgargot          ###   ########.fr       */
+/*   Updated: 2025/10/22 21:34:58 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ size_t	ft_strlcat(char *dest, const char *src, size_t size)
 	j = 0;
 	while (dest && dest[j])
 		j++;
-	while (src[i] && size && (i + j + 1 < size))
+	while (src[i] && (i + j + 1 < size))
 	{
 		dest[i + j] = src[i];
 		i++;
