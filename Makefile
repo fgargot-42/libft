@@ -6,7 +6,7 @@
 #    By: fgargot <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/20 19:31:22 by fgargot           #+#    #+#              #
-#    Updated: 2026/01/29 01:44:10 by fgargot          ###   ########.fr        #
+#    Updated: 2026/01/29 02:56:22 by fgargot          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -59,6 +59,7 @@ SRC=ft_is/ft_isalpha.c \
 	ft_lst/ft_lstclear.c \
 	ft_lst/ft_lstiter.c \
 	ft_lst/ft_lstmap.c \
+	ft_lst/ft_lstsort.c \
 	ft_gnl/get_next_line.c \
 	ft_printf/ft_printf.c \
 	ft_printf/ft_convert.c \
