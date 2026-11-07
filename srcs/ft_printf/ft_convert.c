@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 16:56:08 by fgargot           #+#    #+#             */
-/*   Updated: 2025/12/11 21:06:56 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/11/07 00:39:03 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include <stdarg.h>
 #include <unistd.h>
 #include "libft.h"
+#include "ft_printf.h"
 
 static char	*ft_ptrtoa(void *p)
 {
@@ -41,40 +42,42 @@ static char	*ft_ptrtoa(void *p)
 	return (s);
 }
 
-int	ft_print_c(va_list args)
+void	ft_print_c(t_printf_ctx *context)
 {
 	char	c;
 
-	c = va_arg(args, int);
-	return (write(1, &c, 1));
+	c = va_arg(context->ap, int);
+	context->count += write(context->fd, &c, 1);
 }
 
-int	ft_print_s(va_list args)
+void	ft_print_s(t_printf_ctx *context)
 {
 	char	*s;
 
-	s = va_arg(args, char *);
+	s = va_arg(context->ap, char *);
 	if (!s)
-		return (write(1, "(null)", 6));
-	return (write(1, s, ft_strlen(s)));
+		context->count += write(context->fd, "(null)", 6);
+	else
+		context->count += write(context->fd, s, ft_strlen(s));
 }
 
-int	ft_print_p(va_list args)
+void	ft_print_p(t_printf_ctx *context)
 {
 	void	*p;
-	int		len;
 	int		i;
 	char	*res;
 
-	p = va_arg(args, void *);
+	p = va_arg(context->ap, void *);
 	if (!p)
-		return (write(1, "(nil)", 5));
-	len = write(1, "0x", 2);
+	{
+		context->count += write(context->fd, "(nil)", 5);
+		return ;
+	}
+	context->count += write(context->fd, "0x", 2);
 	res = ft_ptrtoa(p);
 	i = 0;
 	while (res[i] && res[i] == '0')
 		i++;
-	len += write(1, &res[i], ft_strlen(&res[i]));
+	context->count += write(context->fd, &res[i], ft_strlen(&res[i]));
 	free(res);
-	return (len);
 }

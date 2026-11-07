@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstmap_bonus.c                                  :+:      :+:    :+:   */
+/*   ft_lstmap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 18:10:51 by fgargot           #+#    #+#             */
-/*   Updated: 2025/10/22 21:26:36 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/04/10 22:54:58 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void*), void (*del)(void*))
 	map = NULL;
 	while (lst)
 	{
-		content = (*f)(lst->content);
+		content = (*f)(lst->item);
 		curr = ft_lstnew(content);
 		if (!curr)
 		{

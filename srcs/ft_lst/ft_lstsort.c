@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/29 01:54:01 by fgargot           #+#    #+#             */
-/*   Updated: 2026/01/29 02:54:37 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/04/10 22:56:23 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ void	ft_lstsort(t_list **lst, int (*cmp)(void *, void *))
 		node2_prev = node1;
 		while (node2)
 		{
-			if (cmp(node1->content, node2->content) > 0)
+			if (cmp(node1->item, node2->item) > 0)
 			{
 				ft_lstswap(&node1, &node2, node1_prev, node2_prev);
 				if (node1_prev == NULL)

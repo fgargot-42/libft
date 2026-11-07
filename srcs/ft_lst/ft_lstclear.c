@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstclear_bonus.c                                :+:      :+:    :+:   */
+/*   ft_lstclear.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 17:44:18 by fgargot           #+#    #+#             */
-/*   Updated: 2025/10/22 21:23:42 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/04/10 22:53:52 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	ft_lstclear(t_list **lst, void (*del)(void*))
 	while (node)
 	{
 		next = node->next;
-		(*del)(node->content);
+		(*del)(node->item);
 		free(node);
 		node = next;
 	}

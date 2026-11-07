@@ -6,13 +6,14 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 12:50:03 by fgargot           #+#    #+#             */
-/*   Updated: 2026/02/04 19:20:10 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/11/07 00:27:27 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIBFT_H
 # define LIBFT_H
 # include <string.h>
+# include <stdarg.h>
 # include <sys/types.h>
 
 # ifndef BUFFER_SIZE
@@ -21,9 +22,16 @@
 
 typedef struct s_list
 {
-	void			*content;
+	void			*item;
 	struct s_list	*next;
 }					t_list;
+
+typedef struct s_btree
+{
+	void			*item;
+	struct s_list	*left;
+	struct s_list	*right;
+}					t_btree;
 
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
@@ -73,5 +81,8 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void*), void (*del)(void*));
 
 char	*get_next_line(int fd);
 int		ft_printf(const char *s, ...);
+int		ft_dprintf(int fd, const char *s, ...);
+int		ft_vprintf(const char *s, va_list ap);
+int		ft_vdprintf(int fd, const char *s, va_list ap);
 
 #endif

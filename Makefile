@@ -6,13 +6,13 @@
 #    By: fgargot <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/20 19:31:22 by fgargot           #+#    #+#              #
-#    Updated: 2026/02/04 19:20:25 by fgargot          ###   ########.fr        #
+#    Updated: 2026/11/07 01:07:46 by fgargot          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME=libft.a
 CC=cc
-CFLAGS=-Wall -Wextra -Werror
+CFLAGS=-Wall -Wextra -Werror -g
 INCDIR=includes
 SRCDIR=srcs
 OBJDIR=objs
@@ -63,6 +63,7 @@ SRC=ft_is/ft_isalpha.c \
 	ft_lst/ft_lstsort.c \
 	ft_gnl/get_next_line.c \
 	ft_printf/ft_printf.c \
+	ft_printf/ft_vprintf.c \
 	ft_printf/ft_convert.c \
 	ft_printf/ft_convert2.c \
 	ft_printf/ft_printf_utils.c
