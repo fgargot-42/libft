@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 22:30:53 by fgargot           #+#    #+#             */
-/*   Updated: 2026/11/07 01:01:23 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/11/14 02:54:14 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,10 +35,10 @@ int	ft_vdprintf(int fd, const char *s, va_list ap)
 	return (context.count);
 }
 
-int ft_vprintf(const char *s, va_list ap)
+int	ft_vprintf(const char *s, va_list ap)
 {
 	int	len;
-	
+
 	len = ft_vdprintf(1, s, ap);
 	return (len);
 }

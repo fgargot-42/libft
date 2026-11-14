@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 18:51:53 by fgargot           #+#    #+#             */
-/*   Updated: 2026/11/07 00:45:35 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/11/14 02:55:06 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,12 @@
 # include <stdarg.h>
 # include <sys/types.h>
 
-typedef struct s_printf_ctx{
+typedef struct s_printf_ctx
+{
 	int		fd;
-	ssize_t count;
-	ssize_t size;
-	va_list ap;
+	ssize_t	count;
+	ssize_t	size;
+	va_list	ap;
 }	t_printf_ctx;
 
 void	ft_print_c(t_printf_ctx *context);

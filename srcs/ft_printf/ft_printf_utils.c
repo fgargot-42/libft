@@ -1,11 +1,12 @@
 /* ************************************************************************** */
+/*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   ft_printf_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/23 18:42:30 by fgargot           #+#    #+#             */
-/*   Updated: 2025/10/27 18:22:27 by fgargot          ###   ########.fr       */
+/*   Created: 2026/11/14 02:53:21 by fgargot           #+#    #+#             */
+/*   Updated: 2026/11/14 02:53:47 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +22,7 @@ int	ft_print_regular(const char *s, t_printf_ctx *context)
 	while (s[len] && s[len] != '%')
 		len++;
 	context->count += write(context->fd, s, len);
-	return len;
+	return (len);
 }
 
 char	*ft_itoa_hex(long nb)

@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 01:50:18 by fgargot           #+#    #+#             */
-/*   Updated: 2026/11/14 02:47:24 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/11/14 02:51:53 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static int	str_count_words(char const *str, char const *set)
 {
 	int	count;
 	int	is_sep;
-	int is_in_set;
+	int	is_in_set;
 
 	count = 0;
 	is_sep = 1;
@@ -66,7 +66,7 @@ static char	*put_next_str(char **arr, int i, char const *str, char const *set)
 	return ((char *)&str[count_next]);
 }
 
-char **ft_split_set(char const *str, char const *set)
+char	**ft_split_set(char const *str, char const *set)
 {
 	char	**strs;
 	int		str_count;
