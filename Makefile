@@ -6,7 +6,7 @@
 #    By: fgargot <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/20 19:31:22 by fgargot           #+#    #+#              #
-#    Updated: 2026/11/07 01:07:46 by fgargot          ###   ########.fr        #
+#    Updated: 2026/11/14 02:17:53 by fgargot          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -44,6 +44,7 @@ SRC=ft_is/ft_isalpha.c \
 	ft_str/ft_strjoin.c \
 	ft_str/ft_strtrim.c \
 	ft_str/ft_split.c \
+	ft_str/ft_split_set.c \
 	ft_str/ft_itoa.c \
 	ft_str/ft_strmapi.c \
 	ft_str/ft_striteri.c \
