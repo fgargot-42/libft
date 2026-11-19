@@ -6,11 +6,13 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 11:47:28 by fgargot           #+#    #+#             */
-/*   Updated: 2025/10/15 13:55:30 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/11/10 02:39:42 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
+#include <errno.h>
+#include <stdio.h>
 #include <sys/types.h>
 
 void	*ft_calloc(size_t nmemb, size_t size)
