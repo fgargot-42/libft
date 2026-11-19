@@ -6,13 +6,16 @@
 #    By: fgargot <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/20 19:31:22 by fgargot           #+#    #+#              #
-#    Updated: 2026/11/14 02:17:53 by fgargot          ###   ########.fr        #
+#    Updated: 2026/11/19 22:42:44 by fgargot          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME=libft.a
-CC=cc
-CFLAGS=-Wall -Wextra -Werror -g
+CC = cc
+CFLAGS = -Wall -Wextra -Werror -O3 -march=native -flto -ffast-math -funroll-loops
+ifeq ($(DEBUG), true)
+	CFLAGS = -Wall -Wextra -Werror -g
+endif
 INCDIR=includes
 SRCDIR=srcs
 OBJDIR=objs
@@ -21,6 +24,10 @@ SRC=ft_is/ft_isalpha.c \
 	ft_is/ft_isalnum.c \
 	ft_is/ft_isascii.c \
 	ft_is/ft_isprint.c \
+	ft_is/ft_iswhitespace.c \
+	ft_is/ft_isnumeric.c \
+	ft_math/ft_pow.c \
+	ft_math/ft_rand.c \
 	ft_mem/ft_memset.c \
 	ft_mem/ft_bzero.c \
 	ft_mem/ft_memcpy.c \
@@ -38,6 +45,7 @@ SRC=ft_is/ft_isalpha.c \
 	ft_str/ft_strcmp.c \
 	ft_str/ft_strncmp.c \
 	ft_str/ft_strnstr.c \
+	ft_str/ft_atod.c \
 	ft_str/ft_atoi.c \
 	ft_str/ft_strdup.c \
 	ft_str/ft_substr.c \
@@ -45,7 +53,11 @@ SRC=ft_is/ft_isalpha.c \
 	ft_str/ft_strtrim.c \
 	ft_str/ft_split.c \
 	ft_str/ft_split_set.c \
+	ft_str/ft_split_keep_empty.c \
+	ft_str/ft_split_by_whitespace.c \
 	ft_str/ft_itoa.c \
+	ft_str/ft_dtoa.c \
+	ft_str/ft_ptrtoa.c \
 	ft_str/ft_strmapi.c \
 	ft_str/ft_striteri.c \
 	ft_putfd/ft_putchar_fd.c \
@@ -62,12 +74,17 @@ SRC=ft_is/ft_isalpha.c \
 	ft_lst/ft_lstiter.c \
 	ft_lst/ft_lstmap.c \
 	ft_lst/ft_lstsort.c \
+	ft_lst/ft_lstfilter.c \
+	ft_lst/ft_lstget_index.c \
 	ft_gnl/get_next_line.c \
 	ft_printf/ft_printf.c \
 	ft_printf/ft_vprintf.c \
 	ft_printf/ft_convert.c \
 	ft_printf/ft_convert2.c \
-	ft_printf/ft_printf_utils.c
+	ft_printf/ft_printf_utils.c \
+	ft_array/ft_array.c \
+	ft_array/ft_array_op.c \
+	ft_swp/ft_swap.c
 OBJ=$(SRC:.c=.o)
 
 all: $(NAME)

@@ -6,19 +6,19 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 12:50:03 by fgargot           #+#    #+#             */
-/*   Updated: 2026/11/14 02:44:55 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/11/19 23:09:12 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIBFT_H
 # define LIBFT_H
 # include <string.h>
-# include <stdarg.h>
 # include <sys/types.h>
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 1024
 # endif
+# define FT_RANDMAX 0x7fffffff
 
 typedef struct s_list
 {
@@ -26,21 +26,17 @@ typedef struct s_list
 	struct s_list	*next;
 }					t_list;
 
-typedef struct s_btree
-{
-	void			*item;
-	struct s_list	*left;
-	struct s_list	*right;
-}					t_btree;
-
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
 int		ft_isalnum(int c);
 int		ft_isascii(int c);
 int		ft_isprint(int c);
+int		ft_iswhitespace(int c);
+int		is_numeric(char *nstr);
+
 size_t	ft_strlen(const char *s);
 void	*ft_memset(void *s, int c, size_t n);
-void	*ft_bzero(void *s, size_t n);
+void	ft_bzero(void *s, size_t n);
 void	*ft_memcpy(void *dest, const void *src, size_t n);
 size_t	ft_strlcat(char *dest, const char *src, size_t size);
 size_t	ft_strlcpy(char *dest, const char *src, size_t size);
@@ -54,15 +50,21 @@ void	*ft_memchr(const void *s, int c, size_t n);
 int		ft_memcmp(const void *s1, const void *s2, size_t n);
 char	*ft_strnstr(const char *big, const char *little, size_t len);
 int		ft_atoi(const char *nptr);
+double	ft_atod(const char *nptr);
 void	*ft_memmove(void *dest, const void *src, size_t n);
 void	*ft_calloc(size_t nmemb, size_t size);
 char	*ft_strdup(const char *s);
 char	*ft_substr(const char *s, unsigned int start, size_t len);
 char	*ft_strjoin(char const *s1, char const *s2);
+char	*ft_strjoin_array(char const **str_array, char *sep);
 char	*ft_strtrim(char const *s1, char const *set);
 char	**ft_split(char const *s, char c);
 char	**ft_split_set(char const *str, char const *set);
+char	**ft_split_keep_empty(char const *s, char c);
+char	**ft_split_by_whitespace(char const *s);
 char	*ft_itoa(int n);
+char	*ft_dtoa(double number, int precision);
+char	*ft_ptrtoa(void *p);
 char	*ft_strmapi(char const *s, char (*f)(unsigned int, char));
 void	ft_striteri(char *s, void (*f)(unsigned int, char*));
 void	ft_putchar_fd(char c, int fd);
@@ -79,11 +81,25 @@ void	ft_lstdelone(t_list *lst, void (*del)(void*));
 void	ft_lstclear(t_list **lst, void (*del)(void*));
 void	ft_lstiter(t_list *lst, void (*f)(void*));
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void*), void (*del)(void*));
+void	ft_lstsort(t_list **lst, int (*cmp)(void *, void *));
+t_list	*ft_lstfilter(t_list *lst, int (*filter)(void *));
+t_list	*ft_lstget_elem_index(t_list *lst, int index);
 
 char	*get_next_line(int fd);
 int		ft_printf(const char *s, ...);
-int		ft_dprintf(int fd, const char *s, ...);
-int		ft_vprintf(const char *s, va_list ap);
-int		ft_vdprintf(int fd, const char *s, va_list ap);
+
+// ft_math
+double	ft_pow(double nb, int pow);
+int		ft_rand(void);
+void	ft_srand(int seed);
+int		ft_rand_r(int *state);
+
+// ft_swap
+
+void	ft_cswap(char *a, char *b);
+void	ft_dswap(double *a, double *b);
+void	ft_fswap(float *a, float *b);
+void	ft_iswap(int *a, int *b);
+void	ft_memswap(void *a, void *b, size_t size);
 
 #endif
