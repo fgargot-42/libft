@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 16:56:08 by fgargot           #+#    #+#             */
-/*   Updated: 2026/11/20 00:21:57 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/11/20 19:08:47 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include "libft.h"
 #include "ft_printf.h"
 
-void	ft_print_c(t_printf_ctx *context)
+void	ft_convert_c(t_printf_ctx *context)
 {
 	char	c;
 
@@ -24,7 +24,7 @@ void	ft_print_c(t_printf_ctx *context)
 	context->count += write(context->fd, &c, 1);
 }
 
-void	ft_print_s(t_printf_ctx *context)
+void	ft_convert_s(t_printf_ctx *context)
 {
 	char	*s;
 
@@ -35,7 +35,7 @@ void	ft_print_s(t_printf_ctx *context)
 		context->count += write(context->fd, s, ft_strlen(s));
 }
 
-void	ft_print_p(t_printf_ctx *context)
+void	ft_convert_p(t_printf_ctx *context)
 {
 	void	*p;
 	int		i;
