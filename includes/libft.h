@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 12:50:03 by fgargot           #+#    #+#             */
-/*   Updated: 2026/11/20 18:50:36 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/11/20 19:24:23 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define LIBFT_H
 # include <string.h>
 # include <sys/types.h>
+# include <stdarg.h>
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 1024
@@ -87,6 +88,9 @@ t_list	*ft_lstget_elem_index(t_list *lst, int index);
 
 char	*get_next_line(int fd);
 int		ft_printf(const char *s, ...);
+int		ft_dprintf(int fd, const char *s, ...);
+int		ft_vprintf(const char *s, va_list ap);
+int		ft_vdprintf(int fd, const char *s, va_list ap);
 
 // ft_math
 double	ft_pow(double nb, int pow);
