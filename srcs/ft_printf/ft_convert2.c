@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 18:18:37 by fgargot           #+#    #+#             */
-/*   Updated: 2026/11/07 01:19:20 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/11/14 02:59:14 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include "ft_printf.h"
 #include "libft.h"
 
-void	ft_print_d(t_printf_ctx *context)
+void	ft_convert_d(t_printf_ctx *context)
 {
 	int		i;
 	char	*res;
@@ -27,7 +27,7 @@ void	ft_print_d(t_printf_ctx *context)
 	free(res);
 }
 
-void	ft_print_i(t_printf_ctx *context)
+void	ft_convert_i(t_printf_ctx *context)
 {
 	int		i;
 	char	*res;
@@ -38,7 +38,7 @@ void	ft_print_i(t_printf_ctx *context)
 	free(res);
 }
 
-void	ft_print_u(t_printf_ctx *context)
+void	ft_convert_u(t_printf_ctx *context)
 {
 	unsigned int	nb;
 	unsigned int	tmp;
@@ -65,7 +65,7 @@ void	ft_print_u(t_printf_ctx *context)
 	context->count += write(context->fd, c, ft_strlen(c));
 }
 
-void	ft_print_xlower(t_printf_ctx *context)
+void	ft_convert_xlower(t_printf_ctx *context)
 {
 	long	nb;
 	char	*res;
@@ -82,7 +82,7 @@ void	ft_print_xlower(t_printf_ctx *context)
 	free(res);
 }
 
-void	ft_print_xupper(t_printf_ctx *context)
+void	ft_convert_xupper(t_printf_ctx *context)
 {
 	long	nb;
 	char	*res;

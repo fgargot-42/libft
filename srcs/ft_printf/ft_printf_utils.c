@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 02:53:21 by fgargot           #+#    #+#             */
-/*   Updated: 2026/11/14 02:53:47 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/11/14 03:00:49 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,21 +52,23 @@ char	*ft_itoa_hex(long nb)
 void	ft_print_arg(char convert, t_printf_ctx *context)
 {
 	if (convert == 'c')
-		ft_print_c(context);
+		ft_convert_c(context);
 	else if (convert == 's')
-		ft_print_s(context);
+		ft_convert_s(context);
 	else if (convert == 'p')
-		ft_print_p(context);
+		ft_convert_p(context);
 	else if (convert == 'd')
-		ft_print_d(context);
+		ft_convert_d(context);
 	else if (convert == 'i')
-		ft_print_i(context);
+		ft_convert_i(context);
 	else if (convert == 'u')
-		ft_print_u(context);
+		ft_convert_u(context);
 	else if (convert == 'x')
-		ft_print_xlower(context);
+		ft_convert_xlower(context);
 	else if (convert == 'X')
-		ft_print_xupper(context);
+		ft_convert_xupper(context);
+	else if (convert == 'f')
+		ft_convert_f(context);
 	else
 	{
 		write(context->fd, "%", 1);
