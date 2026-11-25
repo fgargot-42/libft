@@ -6,9 +6,15 @@
 #    By: fgargot <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/20 19:31:22 by fgargot           #+#    #+#              #
-#    Updated: 2026/11/21 00:16:40 by fgargot          ###   ########.fr        #
+#    Updated: 2026/11/25 19:20:20 by fgargot          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
+
+COLOR_RED='\e[0;31m'
+COLOR_GREEN='\e[0;32m'
+COLOR_PURPLE='\e[0;35m'
+COLOR_GREY='\e[0;37m'
+COLOR_RESET='\e[0m'
 
 NAME=libft.a
 CC = cc
@@ -91,17 +97,21 @@ OBJ=$(SRC:.c=.o)
 all: $(NAME)
 
 $(NAME): $(addprefix $(OBJDIR)/,$(OBJ))
-	ar -rcs $@ $?
+	@echo -e $(COLOR_PURPLE) creating $@ archive $(COLOR_RED)
+	@ar -rcs $@ $?
+	@echo -e $(COLOR_GREEN) $@ built $(COLOR_RESET)
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
-	mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -I$(INCDIR) -c $? -o $@
+	@mkdir -p $(dir $@)
+	@$(CC) $(CFLAGS) -I$(INCDIR) -c $? -o $@
 
 clean:
-	rm -rf $(OBJDIR)
+	@rm -rf $(OBJDIR)
+	@echo -e $(COLOR_GREY) removed $(NAME) objects $(COLOR_RESET)
 
 fclean: clean
-	rm -f $(NAME)
+	@rm -f $(NAME)
+	@echo -e $(COLOR_GREY) removed $(NAME) archive $(COLOR_RESET)
 
 re: fclean all
 
