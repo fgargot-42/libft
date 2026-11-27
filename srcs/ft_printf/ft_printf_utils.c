@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 02:53:21 by fgargot           #+#    #+#             */
-/*   Updated: 2026/11/14 03:00:49 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/11/23 21:41:20 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,29 +49,39 @@ char	*ft_itoa_hex(long nb)
 	return (s);
 }
 
-void	ft_print_arg(char convert, t_printf_ctx *context)
+static int	get_convert_index(const char c)
 {
-	if (convert == 'c')
-		ft_convert_c(context);
-	else if (convert == 's')
-		ft_convert_s(context);
-	else if (convert == 'p')
-		ft_convert_p(context);
-	else if (convert == 'd')
-		ft_convert_d(context);
-	else if (convert == 'i')
-		ft_convert_i(context);
-	else if (convert == 'u')
-		ft_convert_u(context);
-	else if (convert == 'x')
-		ft_convert_xlower(context);
-	else if (convert == 'X')
-		ft_convert_xupper(context);
-	else if (convert == 'f')
-		ft_convert_f(context);
-	else
+	static const char	*convert_str = "cspdiuxXf%";
+	int					i;
+	
+	i = 0;
+	while (convert_str[i])
 	{
-		write(context->fd, "%", 1);
-		context->count++;
+		if (c == convert_str[i])
+			return (i);
+		i++;
 	}
+	return (-1);
+}
+
+int	ft_print_arg(const char *str, t_printf_ctx *context, int i)
+{
+	int							old_i;
+	int							func_i;
+	t_printf_flags				flags;
+	bool						flag_status;
+	static const t_convert_fn	func[] = {ft_convert_c, ft_convert_s,
+		ft_convert_p, ft_convert_d, ft_convert_i, ft_convert_u,
+		ft_convert_xlower, ft_convert_xupper, ft_convert_f, ft_convert_percent};
+
+	old_i = i;
+	flag_status = get_printf_flags(str, &flags, &i);
+	func_i = -1;
+	if (flag_status)
+		func_i = get_convert_index(str[i]);
+	if (func_i != -1)
+		func[func_i](context, &flags);	
+	else
+		context->count += write(context->fd, &str[old_i], i - old_i);
+	return (i + 1);
 }

@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 22:30:53 by fgargot           #+#    #+#             */
-/*   Updated: 2026/11/14 02:54:14 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/11/23 20:41:06 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,7 @@ int	ft_vdprintf(int fd, const char *s, va_list ap)
 	while (s[i])
 	{
 		if (s[i] == '%' && s[i + 1])
-		{
-			ft_print_arg(s[i + 1], &context);
-			i += 2;
-		}
+			i = ft_print_arg(s, &context, i);
 		else
 			i += ft_print_regular(&s[i], &context);
 	}
