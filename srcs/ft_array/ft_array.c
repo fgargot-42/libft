@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 19:27:17 by fgargot           #+#    #+#             */
-/*   Updated: 2026/11/20 00:22:22 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/11/27 16:50:27 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,32 +46,6 @@ void	ft_arrayclear(t_array *arr, void (*del)(void*))
 	arr->size = 0;
 	arr->len = 0;
 	arr->array = NULL;
-}
-
-void	ft_arrayadd_back(t_array *arr, void *new, void (*del)(void *))
-{
-	void	**new_alloc;
-	size_t	new_size;
-
-	new_alloc = NULL;
-	new_size = arr->size;
-	if (arr->len >= new_size)
-	{
-		while (arr->len >= new_size)
-			new_size *= 2;
-		new_alloc = ft_calloc(new_size, sizeof(void *));
-		if (!new_alloc)
-		{
-			ft_arrayclear(arr, del);
-			return ;
-		}
-		ft_memmove(new_alloc, arr->array, arr->size * sizeof(void *));
-		free(arr->array);
-		arr->array = new_alloc;
-		arr->size = new_size;
-	}
-	arr->array[arr->len] = new;
-	arr->len++;
 }
 
 ssize_t	ft_arrayget_index(t_array arr, void *elem)
