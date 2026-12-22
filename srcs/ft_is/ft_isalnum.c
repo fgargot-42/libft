@@ -6,12 +6,11 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 14:18:53 by fgargot           #+#    #+#             */
-/*   Updated: 2026/11/10 19:40:11 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/22 19:35:37 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int ft_isalpha(int c);
-int ft_isdigit(int c);
+#include "libft.h"
 
 int	ft_isalnum(int c)
 {
