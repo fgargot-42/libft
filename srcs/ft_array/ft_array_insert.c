@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:30:55 by fgargot           #+#    #+#             */
-/*   Updated: 2026/11/27 17:09:29 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/30 23:13:26 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ bool	extend_array(t_array *array, void (*del)(void *))
 
 	new_alloc = NULL;
 	new_size = array->size;
-
 	while (array->len >= new_size)
 		new_size *= 2;
 	new_alloc = ft_calloc(new_size, sizeof(void *));
